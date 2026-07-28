@@ -8,6 +8,7 @@ import { Component, HostListener, signal } from '@angular/core';
 })
 export class App {
   protected readonly scrolled = signal(false);
+  protected readonly menuOpen = signal(false);
   protected readonly year = new Date().getFullYear();
 
   protected readonly whatsappUrl =
@@ -19,5 +20,18 @@ export class App {
   @HostListener('window:scroll')
   onScroll(): void {
     this.scrolled.set(window.scrollY > 40);
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.menuOpen.set(false);
+  }
+
+  protected toggleMenu(): void {
+    this.menuOpen.update((open) => !open);
+  }
+
+  protected closeMenu(): void {
+    this.menuOpen.set(false);
   }
 }

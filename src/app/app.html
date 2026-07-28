@@ -1,29 +1,83 @@
 <div class="site">
-  <header class="nav" [class.nav--solid]="scrolled()">
-    <a class="nav__brand" href="#topo" aria-label="Marca Digital">
+  <header class="nav" [class.nav--solid]="scrolled() || menuOpen()" [class.nav--open]="menuOpen()">
+    <a class="nav__brand" href="#topo" aria-label="Marca Digital" (click)="closeMenu()">
       <img class="nav__logo" src="/logo.png" alt="Marca Digital" width="292" height="109" />
     </a>
+
     <nav class="nav__links" aria-label="Principal">
       <a href="#para-quem">Para quem</a>
       <a href="#entrega">O que recebe</a>
       <a href="#como-funciona">Como funciona</a>
     </nav>
-    <a
-      class="nav__cta"
-      [href]="whatsappUrl"
-      target="_blank"
-      rel="noopener noreferrer"
+
+    <div class="nav__actions">
+      <a
+        class="nav__cta"
+        [href]="whatsappUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            fill="currentColor"
+            d="M12.04 2C6.58 2 2.15 6.4 2.15 11.84c0 1.99.58 3.85 1.59 5.44L2 22l4.89-1.68a9.86 9.86 0 0 0 5.15 1.42h.01c5.46 0 9.89-4.4 9.89-9.84C21.94 6.4 17.5 2 12.04 2Zm5.5 13.98c-.23.65-1.34 1.2-1.86 1.27-.48.07-1.09.1-1.76-.11-.41-.12-.93-.28-1.6-.55-2.81-1.22-4.64-4.06-4.78-4.25-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.36.26-.29.57-.36.76-.36h.55c.17 0 .41-.07.64.49.23.58.79 2.01.86 2.16.07.14.12.32.02.51-.1.19-.14.32-.29.49-.14.17-.3.38-.43.51-.14.14-.29.29-.12.57.17.29.75 1.23 1.61 2 .99.88 1.82 1.15 2.11 1.29.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.64-.14.26.1 1.64.77 1.92.91.28.14.47.21.54.32.07.12.07.67-.16 1.32Z"
+          />
+        </svg>
+        WhatsApp
+      </a>
+
+      <button
+        type="button"
+        class="nav__toggle"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="menu-mobile"
+        aria-label="Abrir menu"
+        (click)="toggleMenu()"
+      >
+        <span class="nav__toggle-bar" aria-hidden="true"></span>
+        <span class="nav__toggle-bar" aria-hidden="true"></span>
+        <span class="nav__toggle-bar" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div
+      id="menu-mobile"
+      class="nav__drawer"
+      [class.nav__drawer--open]="menuOpen()"
+      [attr.aria-hidden]="!menuOpen()"
     >
-      <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path
-          fill="currentColor"
-          d="M12.04 2C6.58 2 2.15 6.4 2.15 11.84c0 1.99.58 3.85 1.59 5.44L2 22l4.89-1.68a9.86 9.86 0 0 0 5.15 1.42h.01c5.46 0 9.89-4.4 9.89-9.84C21.94 6.4 17.5 2 12.04 2Zm5.5 13.98c-.23.65-1.34 1.2-1.86 1.27-.48.07-1.09.1-1.76-.11-.41-.12-.93-.28-1.6-.55-2.81-1.22-4.64-4.06-4.78-4.25-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.36.26-.29.57-.36.76-.36h.55c.17 0 .41-.07.64.49.23.58.79 2.01.86 2.16.07.14.12.32.02.51-.1.19-.14.32-.29.49-.14.17-.3.38-.43.51-.14.14-.29.29-.12.57.17.29.75 1.23 1.61 2 .99.88 1.82 1.15 2.11 1.29.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.64-.14.26.1 1.64.77 1.92.91.28.14.47.21.54.32.07.12.07.67-.16 1.32Z"
-        />
-      </svg>
-      WhatsApp
-    </a>
+      <nav class="nav__drawer-links" aria-label="Menu mobile">
+        <a href="#proposta" (click)="closeMenu()">Proposta</a>
+        <a href="#para-quem" (click)="closeMenu()">Para quem</a>
+        <a href="#entrega" (click)="closeMenu()">O que recebe</a>
+        <a href="#como-funciona" (click)="closeMenu()">Como funciona</a>
+      </nav>
+      <a
+        class="btn btn--whatsapp nav__drawer-cta"
+        [href]="whatsappUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        (click)="closeMenu()"
+      >
+        <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            fill="currentColor"
+            d="M12.04 2C6.58 2 2.15 6.4 2.15 11.84c0 1.99.58 3.85 1.59 5.44L2 22l4.89-1.68a9.86 9.86 0 0 0 5.15 1.42h.01c5.46 0 9.89-4.4 9.89-9.84C21.94 6.4 17.5 2 12.04 2Zm5.5 13.98c-.23.65-1.34 1.2-1.86 1.27-.48.07-1.09.1-1.76-.11-.41-.12-.93-.28-1.6-.55-2.81-1.22-4.64-4.06-4.78-4.25-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.36.26-.29.57-.36.76-.36h.55c.17 0 .41-.07.64.49.23.58.79 2.01.86 2.16.07.14.12.32.02.51-.1.19-.14.32-.29.49-.14.17-.3.38-.43.51-.14.14-.29.29-.12.57.17.29.75 1.23 1.61 2 .99.88 1.82 1.15 2.11 1.29.29.14.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.64-.14.26.1 1.64.77 1.92.91.28.14.47.21.54.32.07.12.07.67-.16 1.32Z"
+          />
+        </svg>
+        Falar no WhatsApp
+      </a>
+    </div>
   </header>
 
+  @if (menuOpen()) {
+    <button
+      type="button"
+      class="nav__backdrop"
+      aria-label="Fechar menu"
+      (click)="closeMenu()"
+    ></button>
+  }
   <main>
     <section id="topo" class="hero" aria-label="Apresentação">
       <div class="hero__media" aria-hidden="true">
