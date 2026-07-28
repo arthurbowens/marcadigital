@@ -1,3 +1,36 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-body: "Source Sans 3", sans-serif;
+
+  --color-ink: #13211c;
+  --color-ink-soft: #2a3d35;
+  --color-mist: #e6ebe8;
+  --color-paper: #f5f7f5;
+  --color-forest: #3d6b5a;
+  --color-forest-deep: #2a4f42;
+  --color-brand: #c02030;
+  --color-brand-deep: #9e1826;
+  --color-stone: #8a9a91;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background: var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-forest) 28%, transparent);
+    color: var(--color-ink);
+  }
+}
